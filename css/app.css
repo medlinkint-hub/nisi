@@ -726,3 +726,12 @@ body.hasnav #home{padding-bottom:118px}
 #home .tile.subj .ico img,#home .tile.subj .ico img.em{width:clamp(70px,22vw,112px)!important;height:clamp(70px,22vw,112px)!important}
 #home .setrow{margin-bottom:0!important}
 body.hasnav #home{padding-bottom:46px}
+/* v60: bigger, bolder letters on the lesson cards (books, workbooks) */
+.chap.lcard .t{font-size:clamp(20px,5.3vw,23px);font-weight:800;line-height:1.15;letter-spacing:.01em}
+.chap.lcard .badge{width:50px;height:50px;font-size:23px;font-weight:800;top:-10px;left:-10px}
+.chap.lcard .badge.lb{min-width:50px;border-radius:25px;font-size:22px;padding:0 8px}
+.chap.lcard .badge.lb.rev{padding:0}
+.chap.lcard{min-height:160px}
+.unit.kidu .uhead h3{font-size:clamp(24px,7vw,30px);font-weight:800}
+.unit.kidu .uhead p{font-size:clamp(16px,4.6vw,20px);font-weight:700;opacity:1}
+#game .counter{font-size:clamp(16px,4.6vw,20px);font-weight:700;color:var(--tink)}
