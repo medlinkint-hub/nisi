@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Το νησί του Τσαλαπετεινού</title>
 <script>
-var APPV='47';
+var APPV='48';
 window.onerror=function(m,src,line){try{var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';
   d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9;background:#fff3c4;color:#2E2A4F;border:2px solid #2E2A4F;border-radius:12px;padding:8px 10px;font:13px system-ui,sans-serif';
   (document.body||document.documentElement).appendChild(d)}
@@ -53,6 +53,13 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .hoopoe-wrap{flex:none;width:118px;height:118px;border-radius:50%;background:#FFF3C4;display:grid;place-items:center;border:3px solid var(--line)}
 .hoopoe{width:104px;height:104px;animation:bob 3.2s ease-in-out infinite}
 img.hoopoe.hp{object-fit:contain;transform-origin:50% 90%}
+/* v48: night-sky scenes */
+#home .hero{background:#4B2E9A url(img/m/sky.svg) center/cover no-repeat;border:3px solid var(--line);border-radius:30px;padding:12px 14px;color:#fff;box-shadow:0 6px 0 rgba(36,31,69,.18)}
+#home .hero h1{color:#fff;text-shadow:0 2px 0 rgba(36,31,69,.5)}
+#home .hero p{color:#E9E2FF}
+#home .hero .hoopoe-wrap{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
+.finish[id]{background:#4B2E9A url(img/m/sky.svg) center/cover no-repeat}
+
 @keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
 h1{font-family:Grandstander,Andika,sans-serif;font-weight:800;font-size:26px;font-size:clamp(26px,7vw,44px);line-height:1;margin:0;letter-spacing:-.5px}
 .hero p{margin:6px 0 0;color:var(--muted);max-width:30ch}
@@ -826,7 +833,7 @@ let MASCOT=`<svg class="hoopoe" viewBox="0 0 140 130" aria-hidden="true">${crest
 const MASCOT_SVG=MASCOT;MASCOT=`<img class="hoopoe hp" src="img/m/hoopoe.webp" alt="" draggable="false" onerror="this.outerHTML=MASCOT_SVG">`;
 $('mascotHome').innerHTML=MASCOT;$('introM').innerHTML=MASCOT;
 const ICO_HOME='<svg class="navico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7" fill="none" stroke="#2E2A4F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v10h13V10" fill="#fff" stroke="#2E2A4F" stroke-width="2.4" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#E0604F"/></svg>',ICO_BACK='<svg class="navico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="#2E2A4F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$('hubBack').innerHTML=ICO_HOME;$('mascotFinish').innerHTML=MASCOT;$('buddy').innerHTML=MASCOT+'<span class="bub" id="bub"></span>';
+$('hubBack').innerHTML=ICO_HOME;$('mascotFinish').innerHTML=MASCOT;$('mascotFinish').innerHTML=MASCOT.replace('hoopoe.webp','hoopoe-yay.webp');$('introM').innerHTML=MASCOT.replace('hoopoe.webp','hoopoe-read.webp');$('buddy').innerHTML=MASCOT+'<span class="bub" id="bub"></span>';
 
 /* ---------- speech & sound ---------- */
 let voices=[];
@@ -2759,7 +2766,9 @@ function bigText(t){const b=$('sbig');b.textContent=t;b.classList.remove('on');v
 
 /* 2. the hoopoe buddy reacts */
 let bubT;
-function buddy(mood,text){const b=$('buddy');if(!b)return;b.classList.remove('happy','sad');void b.offsetWidth;b.classList.add(mood);
+let poseT;
+function pose(el,name,ms){const im=el&&el.querySelector('img.hp');if(!im)return;im.src='img/m/hoopoe'+(name?'-'+name:'')+'.webp';clearTimeout(el._pt);if(ms)el._pt=setTimeout(()=>{im.src='img/m/hoopoe.webp'},ms)}
+function buddy(mood,text){const b=$('buddy');if(!b)return;b.classList.remove('happy','sad');void b.offsetWidth;b.classList.add(mood);pose(b,mood==='happy'?'yay':mood==='sad'?'think':'',1800);
   const u=$('bub');if(text){u.textContent=text;u.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>u.classList.remove('on'),1600)}}
 const CHEER=[['Μπράβο!','Well done!'],['Τέλεια!','Perfect!'],['Πολύ ωραία!','Great!'],['Σούπερ!','Super!'],['Ναι!','Yes!']];
 /* 3. streaks + stats for the parents page */
