@@ -642,3 +642,15 @@ body.hasnav #home,body.hasnav #hub,body.hasnav #game{padding-bottom:128px}
 .tabbar{left:8px;right:8px;padding:7px 3px}.tabbar button{min-width:0;padding:6px 0}
 @media (max-width:420px){.tabbar button b{font-size:14.5px}}
 @media (max-width:360px){.tabbar button b{font-size:12px}}
+
+/* v56: home fills its space; a band behind the phone's status bar */
+body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--sky);z-index:20;pointer-events:none}
+#home .tile.subj .sprog{display:block;width:100%;margin-top:8px}
+#home .tile.subj .sprog small{display:block;font-size:14px;font-weight:700;color:#2A2358;opacity:.85}
+#home .tile.subj .sprog i{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.7);border:2px solid #2A2358;overflow:hidden;margin-top:4px}
+#home .tile.subj .sprog em{display:block;height:100%;background:#2A2358;opacity:.75}
+#todayCard{margin:14px 0 6px;background:#fff;border:3px solid #2A2358;border-radius:24px;padding:10px 12px;cursor:pointer}
+#todayCard h3{margin:0 0 6px;font-family:Grandstander,Andika,sans-serif;font-size:19px}
+#todayCard .tdr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+#todayCard .tdr div{background:#F7F4FF;border-radius:16px;padding:6px 2px}
+#todayCard .tdr span{font-size:28px;display:block}#todayCard .tdr b{display:block;font-size:24px;line-height:1.1}#todayCard .tdr small{font-size:12.5px;font-weight:700;color:#5A5480}

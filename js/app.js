@@ -2384,8 +2384,14 @@ function renderGo(){const sub=S.lastSub==='m'?'m':'l',nx=pNext(sub)||pNext(sub==
   if(!nx){c.innerHTML='';return}const sb=nx.n.key[0]==='l'?'l':'m';
   c.innerHTML=`<button class="gobig" id="goBig"><span class="gpl">▶</span><span><b>${tr('Συνέχισε','Carry on')}</b><small>${sb==='l'?tr('Γλώσσα','Reading'):tr('Μαθηματικά','Maths')} · ${nx.n.title} · ${nx.s.name}</small></span></button>`;
   $('goBig').onclick=()=>{tone([620,930],.05);stepGo(sb,nx.n,nx.s)};
-  document.querySelectorAll('#home [data-hub]').forEach(b=>{const s=b.dataset.hub,P=pathOf(s),a=pFlat(P),nn=pNext(s);let sp=b.querySelector('span');
-    if(sp)sp.textContent=nn?`${nn.U.title}`:tr('Όλα ολοκληρώθηκαν ⭐','All done ⭐')})}
+  document.querySelectorAll('#home [data-hub]').forEach(b=>{const s=b.dataset.hub,P=pathOf(s),a=pFlat(P),nn=pNext(s);
+    const tot=a.reduce((x,y)=>x+y.n.steps.length,0),dn=a.reduce((x,y)=>x+y.n.steps.filter(z=>S.done[z.id]).length,0),pc=tot?Math.round(dn*100/tot):0;
+    let pr=b.querySelector('.sprog');if(!pr){pr=document.createElement('span');pr.className='sprog';b.appendChild(pr)}
+    pr.innerHTML=`<small>${nn?nn.U.title:tr('Όλα ⭐','All ⭐')} · ${pc}%</small><i><em style="width:${pc}%"></em></i>`});
+  let td=$('todayCard');if(!td){td=document.createElement('div');td.id='todayCard';const fun=document.querySelector('#home .games.fun');fun.parentNode.insertBefore(td,fun)}
+  const t=today();td.innerHTML=`<h3>${tr('Σήμερα','Today')}</h3><div class="tdr"><div><span>🔥</span><b>${(S.days&&S.days.n)||1}</b><small>${tr('μέρες στη σειρά','days in a row')}</small></div>
+    <div><span>⭐</span><b>${t.r}</b><small>${tr('σωστές σήμερα','right today')}</small></div><div><span>🎁</span><b>${stkN()}</b><small>${tr('αυτοκόλλητα','stickers')}</small></div></div>`;
+  td.onclick=()=>openTreasure()}
 // bottom navigation bar
 function navBuild(){if($('nav'))return;const n=document.createElement('nav');n.id='nav';n.className='tabbar';
   n.innerHTML=[['home','🏠',['Αρχική','Home']],['learn','📚',['Μαθαίνω','Learn']],['play','🎮',['Παίζω','Play']],['treasure','🎁',['Θησαυρός','Treasure']],['parents','👪',['Γονείς','Parents']]].map(([k,i,t])=>`<button data-nav="${k}"><span>${i}</span><b data-el="${t[0]}" data-en="${t[1]}">${t[0]}</b></button>`).join('');
@@ -2438,7 +2444,7 @@ function renderDaily(){
   const t=today(),p=Math.min(100,Math.round(t.r*100/DGOAL)),doneToday=S.dailyDone&&S.dailyDone[dkey()];
   d.innerHTML=`<button class="daily${doneToday?' did':''}" id="dailyBtn"><span class="ring" style="--p:${p}"><b>${doneToday?'✓':'🎯'}</b></span>
     <span><b>${doneToday?tr('Μπράβο! Έκανες τη σημερινή εξάσκηση','Well done! Today\'s practice is done'):tr('Η σημερινή εξάσκηση','Today\'s practice')}</b>
-    <span>${`⭐ ${t.r}/${DGOAL}`}</span></span><span class="go">▶</span></button>`;
+    <span>${t.r>=DGOAL?`✓ ${DGOAL}/${DGOAL}${t.r>DGOAL?' · +'+(t.r-DGOAL)+' '+tr('έξτρα','extra'):''}`:`⭐ ${t.r}/${DGOAL}`}</span></span><span class="go">▶</span></button>`;
   $('dailyBtn').onclick=startDaily;
 }
 renderCont=(f=>function(){f();renderDaily();try{renderGo()}catch(e){console.error(e)}})(renderCont);
