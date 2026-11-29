@@ -601,3 +601,22 @@ img.em.wp{width:1.32em;height:1.32em;vertical-align:-.3em}
 
 /* v52: small phones */
 .stage .row{flex-wrap:wrap}.stage .row .pill{max-width:100%;white-space:normal}
+
+/* v52: road as cards (design Γ) */
+.pgo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#4B2E9A url(../img/m/sky.svg) center/cover;color:#fff;border:3px solid #2A2358;border-radius:22px;padding:8px 14px;margin:2px 0 10px;font:inherit;box-shadow:0 5px 0 #2A2358}
+.pgo img{width:58px;height:58px;animation:none}.pgo b{display:block;font-family:Grandstander,Andika,sans-serif;font-size:19px}.pgo small{color:#E9E2FF}.pgo .pgp{margin-left:auto;font-size:26px}
+.pu2{width:100%;box-sizing:border-box;border:3px solid #2A2358;border-radius:24px;background:#fff;overflow:hidden;margin:14px 0}
+.pu2.sch{outline:4px solid #FFD84A;outline-offset:3px}
+.pu2h{display:flex;align-items:center;gap:10px;background:var(--c);padding:10px 14px;border-bottom:3px solid #2A2358}
+.pu2h .uic{font-size:32px}.pu2t{min-width:0}.pu2t b{display:block;font-family:Grandstander,Andika,sans-serif;font-size:19px}.pu2t small{display:block;font-size:14px;color:#3C3570}
+.pu2n{margin-left:auto;font-weight:700;font-size:17px;white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}
+.pcd{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid #2A2358;border-radius:18px;background:#F7F4FF;padding:8px 4px 8px;font:inherit;color:#2A2358;min-width:0}
+.pcd .pL{font-weight:700;font-size:26px;line-height:1.15;white-space:nowrap}.pcd.m .pL{font-size:22px}
+.pcd .pP{font-size:34px;line-height:1;min-height:42px;display:grid;place-items:center}.pcd .pP img{width:42px;height:42px}
+.pcd .pT{font-size:11.5px;line-height:1.2;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcd .pB{align-self:stretch;height:7px;border-radius:4px;background:#E6E0FA;margin:4px 6px 0;overflow:hidden}.pcd .pB i{display:block;height:100%;background:#55C7A6}
+.pcd.done{background:#E1F8F0}.pcd.now{background:#FFF5C9;box-shadow:0 0 0 4px #FFD95C}.pcd.unit{background:#FFE6EF}.pcd.unit .pL{font-size:16px;margin-top:4px}
+.pcd.lock{opacity:.55}.pcd .pok{position:absolute;top:-9px;right:-6px;font-size:18px}
+.pcd:active{transform:scale(.96)}
+.pcd.x .pL{font-size:14px;white-space:normal;text-align:center;line-height:1.2}

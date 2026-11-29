@@ -2358,14 +2358,19 @@ function stepGo(sub,n,s){S.lastSub=sub;save();const o={from:'p',pn:sub+':'+n.key
   return start('mix',Object.assign({ch:s.id,tt:s.title,lang:s.lang?1:0},s.o,o))}
 function openPath(sub,focus){S.lastSub=sub;NAVK='learn';const P=pathOf(sub),nx=pNext(sub);
   page(sub==='l'?tr('📗 Γλώσσα','📗 Reading'):tr('📘 Μαθηματικά','📘 Maths'));G.o.pb=home;
-  const sc=sub==='l'?S.schoolL:S.schoolM,all=pFlat(P),dn=all.filter(x=>nDone(x.n)).length;
-  stage().innerHTML=`<p class="counter">⭐ ${dn} ${tr('από','of')} ${all.length} ${tr('μαθήματα','lessons')}</p>${pbar(dn,all.length)}
-   ${P.map((U,k)=>{const ud=U.nodes.every(nDone);return`<div class="pu${ud?' ud':''}${sc===U.ui?' sch':''}" style="--c:var(${UCOL[k%5]})" id="pu${U.ui}">
-     <div class="puh"><span class="uic">${U.ic}</span><span><b>${U.title}</b><small>${U.sub}</small>${sc===U.ui?`<span class="nowb">📍 ${tr('Εδώ είμαστε στο σχολείο','We are here at school')}</span>`:''}</span>${ud?'<span class="ust">⭐</span>':''}</div>
-     <div class="pway">${U.nodes.map((n,j)=>{const op=nOpen(sub,P,n.key),d=nDone(n),now=nx&&nx.n.key===n.key,got=n.steps.filter(s=>S.done[s.id]).length;
-       return`<button class="pn ${j%2?'r':'l'}${d?' done':''}${now?' now':''}${op?'':' lock'}${n.unit?' unit':''}" data-k="${n.key}" id="pn${n.key}"><span class="pc">${d?'⭐':op?n.big:'🔒'}</span><span class="pt"><b>${n.title}</b><small>${now?tr('▶ εδώ είσαι','▶ you are here'):`${got}/${n.steps.length} ${tr('βήματα','steps')}`}</small></span></button>`}).join('')}</div></div>`}).join('')}`;
-  stage().querySelectorAll('.pn').forEach(b=>b.onclick=()=>{if(b.classList.contains('lock')){bad(b);sayNat(tr('Πρώτα τελείωσε το προηγούμενο μάθημα.','Finish the lesson before first.'));return}tone([660,880],.07);setTimeout(()=>openStep(sub,b.dataset.k),180)});
-  const f=(focus&&$('pn'+focus))||(nx&&$('pn'+nx.n.key))||(sc>=0&&$('pu'+sc));if(f)setTimeout(()=>f.scrollIntoView({block:'center'}),0)}
+  const sc=sub==='l'?S.schoolL:S.schoolM,all=pFlat(P),stT=all.reduce((a,x)=>a+x.n.steps.length,0),stD=all.reduce((a,x)=>a+x.n.steps.filter(s=>S.done[s.id]).length,0);
+  const isX=n=>sub==='l'&&!n.unit&&n.steps[0].l.b==='✎',label=n=>n.unit?tr('Τεστ','Test'):sub==='m'?n.big:(isX(n)?n.title:n.steps[0].l.b);
+  const pic=n=>n.unit?'🏆':sub==='m'?chPic(n.steps[0].c):(n.steps[0].l.b==='✎'?(GICON[n.steps[0].l.mix[0][0]]||'✎'):LPIC(n.steps[0].l.b.split(' ')[1]));
+  stage().innerHTML=`${nx?`<button class="pgo" id="pgo"><img class="hoopoe hp" src="img/m/hoopoe-read.webp" alt=""><span><b>${tr('Συνέχισε','Carry on')}: ${label(nx.n)}</b><small>${tr('Βήμα','Step')} ${nx.i+1} ${tr('από','of')} ${nx.n.steps.length} · ${nx.s.name}</small></span><span class="pgp">▶</span></button>`:''}
+   <p class="counter">⭐ ${stD} ${tr('από','of')} ${stT} ${tr('βήματα','steps')}</p>${pbar(stD,stT)}
+   ${P.map((U,k)=>{const ud=U.nodes.every(nDone),dn=U.nodes.filter(nDone).length;return`<section class="pu2${sc===U.ui?' sch':''}" style="--c:var(${UCOL[k%5]})" id="pu${U.ui}">
+     <div class="pu2h"><span class="uic">${U.ic}</span><span class="pu2t"><b>${U.title}</b><small>${U.sub}</small>${sc===U.ui?`<span class="nowb">📍 ${tr('Εδώ είμαστε στο σχολείο','We are here at school')}</span>`:''}</span><span class="pu2n">${ud?'⭐':dn+'/'+U.nodes.length}</span></div>
+     <div class="pgrid">${U.nodes.map(n=>{const op=nOpen(sub,P,n.key),d=nDone(n),now=nx&&nx.n.key===n.key,got=n.steps.filter(s=>S.done[s.id]).length,pc=Math.round(got*100/n.steps.length);
+       return`<button class="pcd${d?' done':''}${now?' now':''}${op?'':' lock'}${n.unit?' unit':''}${sub==='m'?' m':''}${isX(n)?' x':''}" data-k="${n.key}" id="pn${n.key}" aria-label="${n.title}">${d?'<span class="pok">⭐</span>':''}
+         <span class="pL">${op?label(n):'🔒'}</span><span class="pP">${pic(n)}</span>${sub==='m'&&!n.unit?`<span class="pT">${n.title}</span>`:''}<span class="pB"><i style="width:${pc}%"></i></span></button>`}).join('')}</div></section>`}).join('')}`;
+  if(nx)$('pgo').onclick=()=>{tone([620,930],.05);stepGo(sub,nx.n,nx.s)};
+  stage().querySelectorAll('.pcd').forEach(b=>b.onclick=()=>{if(b.classList.contains('lock')){bad(b);sayNat(tr('Πρώτα τελείωσε το προηγούμενο μάθημα.','Finish the lesson before first.'));return}tone([660,880],.07);setTimeout(()=>openStep(sub,b.dataset.k),180)});
+  const f=(focus&&$('pn'+focus))||(sc>=0&&$('pu'+sc));if(f)setTimeout(()=>f.scrollIntoView({block:focus?'center':'start'}),0)}
 function openStep(sub,key){NAVK='learn';const P=pathOf(sub),x=pFlat(P).find(y=>y.n.key===key);if(!x)return openPath(sub);const n=x.n;
   page(`${n.title}`);G.o.pb=()=>openPath(sub,key);
   const k=n.steps.findIndex(s=>!S.done[s.id]);
