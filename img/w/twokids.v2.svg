@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="64" cy="66" r="28" fill="#FFDEC2" filter="url(#d3)"/><path d="M36 64 C34 40 52 32 64 32 C76 32 94 40 92 64 C84 54 72 50 64 48 C56 52 44 56 36 64Z" fill="#9A5A30" filter="url(#d3)"/>
+<path d="M34 184 L40 104 L88 104 L94 184Z" fill="#FFA5BA" filter="url(#d3)"/>
+<circle cx="136" cy="66" r="28" fill="#FFDEC2" filter="url(#d3)"/><path d="M108 62 C106 40 124 34 136 34 C148 34 166 40 164 62 C154 52 118 52 108 62Z" fill="#513B2A" filter="url(#d3)"/>
+<path d="M110 184 L110 104 L162 104 L162 184Z" fill="#54BDF9" filter="url(#d3)"/>
+<path d="M88 130 L110 130" stroke-width="10"/><path d="M88 130 L110 130" stroke="#FFD7B5" stroke-width="4"/>
+<g stroke="none"><circle cx="56" cy="68" r="4" fill="#241F45"/><circle cx="72" cy="68" r="4" fill="#241F45"/><circle cx="57.4" cy="66.4" r="1.52" fill="#FFFFFF"/><circle cx="73.4" cy="66.4" r="1.52" fill="#FFFFFF"/></g><path d="M59 78 Q64 82.5 69 78" fill="none" stroke-width="4"/><g stroke="none"><circle cx="128" cy="68" r="4" fill="#241F45"/><circle cx="144" cy="68" r="4" fill="#241F45"/><circle cx="129.4" cy="66.4" r="1.52" fill="#FFFFFF"/><circle cx="145.4" cy="66.4" r="1.52" fill="#FFFFFF"/></g><path d="M131 78 Q136 82.5 141 78" fill="none" stroke-width="4"/></g></svg>

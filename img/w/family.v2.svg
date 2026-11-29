@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="56" cy="80" r="30" fill="#FFDEC2" filter="url(#d3)"/><path d="M26 80 C24 54 40 44 56 44 C72 44 88 54 86 80 C76 66 66 62 56 58 C46 62 36 66 26 80Z" fill="#9A5A30" filter="url(#d3)"/>
+<path d="M18 186 C18 136 94 136 94 186Z" fill="#FF5C55" filter="url(#d3)"/>
+<circle cx="144" cy="80" r="30" fill="#FFDEC2" filter="url(#d3)"/><path d="M114 74 C112 50 130 44 144 44 C158 44 176 50 174 74 C164 62 126 62 114 74Z" fill="#513B2A" filter="url(#d3)"/>
+<path d="M106 186 C106 136 182 136 182 186Z" fill="#54BDF9" filter="url(#d3)"/>
+<circle cx="100" cy="132" r="24" fill="#FFDEC2" filter="url(#d3)"/><path d="M76 130 C74 112 88 106 100 106 C112 106 126 112 124 130 C116 120 106 116 100 114 C94 118 84 122 76 130Z" fill="#F3A735" filter="url(#d3)"/>
+<path d="M70 192 C70 158 130 158 130 192Z" fill="#FFD449" filter="url(#d3)"/>
+<g stroke="none" fill="#241F45"><circle cx="46" cy="82" r="4"/><circle cx="66" cy="82" r="4"/><circle cx="134" cy="82" r="4"/><circle cx="154" cy="82" r="4"/><circle cx="92" cy="134" r="3.5"/><circle cx="108" cy="134" r="3.5"/></g>
+<path d="M50 94 Q56 99.4 62 94" fill="none" stroke-width="4"/><path d="M138 94 Q144 99.4 150 94" fill="none" stroke-width="4"/><path d="M95 144 Q100 148.5 105 144" fill="none" stroke-width="4"/></g></svg>

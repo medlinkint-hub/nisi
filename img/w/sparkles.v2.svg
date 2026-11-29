@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><polygon points="80.0,50.0 90.6,95.4 137.1,91.5 97.1,115.6 115.3,158.5 80.0,128.0 44.7,158.5 62.9,115.6 22.9,91.5 69.4,95.4" fill="#FFD449"  filter="url(#d3)"/><polygon points="150.0,20.0 155.9,41.9 178.5,40.7 159.5,53.1 167.6,74.3 150.0,60.0 132.4,74.3 140.5,53.1 121.5,40.7 144.1,41.9" fill="#FFE271"  filter="url(#d3)"/><polygon points="154.0,126.0 158.7,143.5 176.8,142.6 161.6,152.5 168.1,169.4 154.0,158.0 139.9,169.4 146.4,152.5 131.2,142.6 149.3,143.5" fill="#FFE271"  filter="url(#d3)"/></g></svg>

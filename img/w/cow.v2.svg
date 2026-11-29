@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M58 54 Q40 28 52 22 Q60 36 72 48Z" fill="#FFF2CC" filter="url(#d3)"/><path d="M142 54 Q160 28 148 22 Q140 36 128 48Z" fill="#FFF2CC" filter="url(#d3)"/>
+<ellipse cx="38" cy="78" rx="22" ry="12" transform="rotate(-20 38 78)" fill="#FFFFFF" filter="url(#d3)"/><ellipse cx="162" cy="78" rx="22" ry="12" transform="rotate(20 162 78)" fill="#FFFFFF" filter="url(#d3)"/>
+<path d="M100 44 C60 44 54 74 56 104 C58 136 70 150 100 150 C130 150 142 136 144 104 C146 74 140 44 100 44Z" fill="#FFFFFF" filter="url(#d3)"/>
+<path d="M62 70 Q74 56 90 64 Q86 84 66 88Z" fill="#241F45" stroke="none"/><path d="M128 52 Q142 60 140 80 Q126 76 122 62Z" fill="#241F45" stroke="none"/>
+<ellipse cx="100" cy="148" rx="42" ry="30" fill="#FFBBC8" filter="url(#d3)"/>
+<g stroke="none" fill="#D86078"><ellipse cx="86" cy="146" rx="6" ry="8"/><ellipse cx="114" cy="146" rx="6" ry="8"/></g>
+<path d="M88 164 Q100 170 112 164" fill="none" stroke-width="3.5"/>
+<g stroke="none"><circle cx="80" cy="100" r="7" fill="#241F45"/><circle cx="120" cy="100" r="7" fill="#241F45"/><circle cx="82.45" cy="97.2" r="2.66" fill="#FFFFFF"/><circle cx="122.45" cy="97.2" r="2.66" fill="#FFFFFF"/></g></g></svg>

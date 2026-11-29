@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="24" width="124" height="156" rx="12" fill="#FFD449" filter="url(#d3)"/>
+<g fill="none" stroke-width="4"><path d="M30 50 C40 38 54 38 54 50"/><path d="M30 78 C40 66 54 66 54 78"/><path d="M30 106 C40 94 54 94 54 106"/><path d="M30 134 C40 122 54 122 54 134"/><path d="M30 162 C40 150 54 150 54 162"/></g>
+<path d="M76 70 L146 70 M76 96 L146 96 M76 122 L130 122" stroke="#E0A020" stroke-width="5"/></g></svg>

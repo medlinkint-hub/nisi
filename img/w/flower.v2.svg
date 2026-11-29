@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 120 L100 186" stroke="#5BAE6B" stroke-width="9"/><path d="M100 120 L100 186" stroke="#7BC67B" stroke-width="3"/>
+<path d="M100 160 Q70 140 60 158 Q78 174 100 166Z" fill="#78D378" filter="url(#d3)"/>
+<g fill="#FFFFFF"><ellipse cx="100" cy="52" rx="20" ry="30" transform="rotate(0 100 90)"/><ellipse cx="100" cy="52" rx="20" ry="30" transform="rotate(45 100 90)"/><ellipse cx="100" cy="52" rx="20" ry="30" transform="rotate(90 100 90)"/><ellipse cx="100" cy="52" rx="20" ry="30" transform="rotate(135 100 90)"/><ellipse cx="100" cy="52" rx="20" ry="30" transform="rotate(180 100 90)"/><ellipse cx="100" cy="52" rx="20" ry="30" transform="rotate(225 100 90)"/><ellipse cx="100" cy="52" rx="20" ry="30" transform="rotate(270 100 90)"/><ellipse cx="100" cy="52" rx="20" ry="30" transform="rotate(315 100 90)"/></g>
+<circle cx="100" cy="90" r="26" fill="#FFD449" filter="url(#d3)"/><g stroke="none"><circle cx="91" cy="86" r="4.5" fill="#241F45"/><circle cx="109" cy="86" r="4.5" fill="#241F45"/><circle cx="92.575" cy="84.2" r="1.71" fill="#FFFFFF"/><circle cx="110.575" cy="84.2" r="1.71" fill="#FFFFFF"/></g><path d="M94 96 Q100 101.4 106 96" fill="none" stroke-width="4"/></g></svg>

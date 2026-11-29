@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g fill="none" stroke="#9AA0B4" stroke-width="4"><path d="M100 100 L190 100"/><path d="M100 100 L164 164"/><path d="M100 100 L100 190"/><path d="M100 100 L36 164"/><path d="M100 100 L10 100"/><path d="M100 100 L36 36"/><path d="M100 100 L100 10"/><path d="M100 100 L163 36"/>
+<polygon points="124,100 117,117 100,124 83,117 76,100 83,83 100,76 117,83"/><polygon points="146,100 133,133 100,146 68,133 54,100 67,68 100,54 132,67"/><polygon points="168,100 148,148 100,168 52,148 32,100 52,52 100,32 148,52"/><polygon points="188,100 162,162 100,188 38,162 12,100 38,38 100,12 162,38"/></g>
+<path d="M136 36 L136 70" stroke-width="3"/><ellipse cx="136" cy="80" rx="12" ry="14" fill="#494169"/><g stroke="none"><circle cx="131" cy="78" r="3.5" fill="#241F45"/><circle cx="141" cy="78" r="3.5" fill="#241F45"/><circle cx="132.225" cy="76.6" r="1.33" fill="#FFFFFF"/><circle cx="142.225" cy="76.6" r="1.33" fill="#FFFFFF"/></g></g></svg>

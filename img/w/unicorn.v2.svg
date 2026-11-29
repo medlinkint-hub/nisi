@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 44 L112 4 L118 48Z" fill="#FFD449" filter="url(#d3)"/><path d="M104 32 L114 26 M106 20 L114 16" stroke-width="3"/>
+<path d="M66 52 L58 22 L86 44Z M134 52 L142 22 L114 44Z" fill="#FFFFFF" filter="url(#d3)"/>
+<path d="M100 40 C60 40 52 72 54 104 C56 128 62 144 66 162 C70 182 130 182 134 162 C138 144 144 128 146 104 C148 72 140 40 100 40Z" fill="#FFFFFF" filter="url(#d3)"/>
+<path d="M140 60 C170 70 176 110 160 140 C150 120 148 100 144 86Z" fill="#CFA4F4" filter="url(#d3)"/><path d="M146 80 C164 90 170 110 164 126" fill="none" stroke="#F7A1B5" stroke-width="6"/>
+<path d="M80 40 Q100 22 124 40 Q118 56 100 58 Q84 56 80 40Z" fill="#FFA5BA" filter="url(#d3)"/>
+<ellipse cx="100" cy="156" rx="32" ry="22" fill="#FBD0D8" filter="url(#d3)"/>
+<g stroke="none" fill="#D86078"><ellipse cx="88" cy="154" rx="4" ry="6"/><ellipse cx="112" cy="154" rx="4" ry="6"/></g>
+<g stroke="none"><circle cx="78" cy="100" r="7.5" fill="#241F45"/><circle cx="122" cy="100" r="7.5" fill="#241F45"/><circle cx="80.625" cy="97.0" r="2.85" fill="#FFFFFF"/><circle cx="124.625" cy="97.0" r="2.85" fill="#FFFFFF"/></g><g stroke="none" fill="#FFA5BA" opacity=".85"><ellipse cx="68" cy="122" rx="7" ry="4.5"/><ellipse cx="132" cy="122" rx="7" ry="4.5"/></g></g></svg>

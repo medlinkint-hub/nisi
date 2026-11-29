@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M100 18 L118 30 L140 24 L148 44 L170 50 L166 72 L182 88 L170 104 L180 124 L162 134 L162 156 L140 158 L130 178 L110 170 L100 186 L90 170 L70 178 L60 158 L38 156 L38 134 L20 124 L30 104 L18 88 L34 72 L30 50 L52 44 L60 24 L82 30Z" fill="#F48E31" filter="url(#d3)"/>
+<circle cx="64" cy="64" r="14" fill="#FFC96C"/><circle cx="136" cy="64" r="14" fill="#FFC96C"/>
+<path d="M100 52 C68 52 56 78 58 104 C60 138 80 156 100 156 C120 156 140 138 142 104 C144 78 132 52 100 52Z" fill="#FFC96C" filter="url(#d3)"/>
+<path d="M100 112 C86 112 76 122 78 136 C80 150 90 154 100 154 C110 154 120 150 122 136 C124 122 114 112 100 112Z" fill="#FFEBBF" filter="url(#d3)"/>
+<path d="M90 114 L110 114 L100 126Z" fill="#9B491F" stroke-width="4" filter="url(#d3)"/>
+<path d="M100 126 L100 134 M90 138 Q95 143 100 136 Q105 143 110 138" fill="none" stroke-width="4"/></g>
+<g fill="#241F45"><circle cx="82" cy="96" r="7"/><circle cx="118" cy="96" r="7"/></g><g fill="#FFFFFF"><circle cx="84" cy="93" r="2.5"/><circle cx="120" cy="93" r="2.5"/></g>
+<g fill="#FFA5BA" opacity=".8"><ellipse cx="72" cy="118" rx="7" ry="4.5"/><ellipse cx="128" cy="118" rx="7" ry="4.5"/></g></svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 180 L40 80 L30 80 L30 56 L46 56 L46 66 L58 66 L58 56 L70 56 L70 80 L60 80 L60 104 L140 104 L140 80 L130 80 L130 56 L142 56 L142 66 L154 66 L154 56 L170 56 L170 80 L160 80 L160 180Z" fill="#D5D5DF" filter="url(#d3)"/>
+<path d="M60 104 L60 92 L72 92 L72 100 L86 100 L86 92 L98 92 L98 100 L102 100 L102 92 L114 92 L114 100 L128 100 L128 92 L140 92 L140 104" fill="#D5D5DF" filter="url(#d3)"/>
+<path d="M84 180 L84 146 C84 128 116 128 116 146 L116 180Z" fill="#BC6932" filter="url(#d3)"/>
+<path d="M50 50 L50 20 L74 30 L50 38" fill="#FF5C55" stroke-width="4" filter="url(#d3)"/>
+<rect x="46" y="110" width="10" height="20" rx="4" fill="#241F45" stroke="none"/><rect x="144" y="110" width="10" height="20" rx="4" fill="#241F45" stroke="none"/></g></svg>

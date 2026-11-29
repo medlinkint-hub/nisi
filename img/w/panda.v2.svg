@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><filter id="d3" x="-10%" y="-10%" width="120%" height="120%">
+<feMorphology in="SourceAlpha" operator="erode" radius="3.2" result="in"/>
+<feOffset in="in" dx="-9" dy="-10" result="o1"/><feComposite in="in" in2="o1" operator="out" result="sh"/>
+<feFlood flood-color="#1B1640" flood-opacity=".2"/><feComposite in2="sh" operator="in" result="shc"/>
+<feOffset in="in" dx="5" dy="6" result="o2"/><feComposite in="in" in2="o2" operator="out" result="hl"/>
+<feFlood flood-color="#fff" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shc"/><feMergeNode in="hlc"/></feMerge></filter></defs><ellipse cx="100" cy="188" rx="58" ry="7" fill="#1B1640" opacity=".10"/><g stroke="#241F45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="56" r="22" fill="#241F45"/><circle cx="150" cy="56" r="22" fill="#241F45"/>
+<ellipse cx="100" cy="108" rx="66" ry="60" fill="#FFFFFF" filter="url(#d3)"/>
+<ellipse cx="74" cy="100" rx="16" ry="20" transform="rotate(25 74 100)" fill="#241F45" stroke="none"/><ellipse cx="126" cy="100" rx="16" ry="20" transform="rotate(-25 126 100)" fill="#241F45" stroke="none"/>
+<g stroke="none" fill="#FFFFFF"><circle cx="76" cy="98" r="5"/><circle cx="124" cy="98" r="5"/><circle cx="78" cy="96" r="2" fill="#241F45"/></g>
+<ellipse cx="100" cy="128" rx="10" ry="7" fill="#241F45"/>
+<path d="M100 135 L100 142 M90 145 Q95 150 100 142 Q105 150 110 145" fill="none" stroke-width="3.5"/>
+<g stroke="none" fill="#FFA5BA" opacity=".85"><ellipse cx="62" cy="130" rx="7" ry="4.5"/><ellipse cx="138" cy="130" rx="7" ry="4.5"/></g></g></svg>
