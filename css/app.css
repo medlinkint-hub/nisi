@@ -735,3 +735,7 @@ body.hasnav #home{padding-bottom:46px}
 .unit.kidu .uhead h3{font-size:clamp(24px,7vw,30px);font-weight:800}
 .unit.kidu .uhead p{font-size:clamp(16px,4.6vw,20px);font-weight:700;opacity:1}
 #game .counter{font-size:clamp(16px,4.6vw,20px);font-weight:700;color:var(--tink)}
+/* v61: the buddy's bubble sits under the mascot (it used to cover the progress dots) */
+.bub{left:2px;top:calc(100% + 12px);margin-top:0;font-size:20px;padding:6px 14px;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+.bub.on{transform:none}
+.bub::before{content:'';position:absolute;left:20px;top:-10px;width:16px;height:16px;background:var(--card);border-left:2px solid var(--line);border-top:2px solid var(--line);transform:rotate(45deg);border-radius:3px 0 0 0}
