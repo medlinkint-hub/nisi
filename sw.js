@@ -1,5 +1,5 @@
-const V='nisi-v56',A='nisi-voice2',E='nisi-emoji1';
-const CORE=['./','index.html','css/app.css','js/voxt.js','js/app.js','manifest.json','icon-192.png','icon-512.png','img/m/hoopoe.webp','img/m/sky.svg','img/m/hoopoe-yay.webp','img/m/hoopoe-think.webp','img/m/hoopoe-read.webp'];
+const V='nisi-v57',A='nisi-voice2',E='nisi-emoji1';
+const CORE=['./','index.html','css/app.css','fonts/nisi-greek-500.woff2','fonts/nisi-greek-700.woff2','fonts/nisi-greek-800.woff2','fonts/nisi-latin-500.woff2','fonts/nisi-latin-700.woff2','fonts/nisi-latin-800.woff2','js/voxt.js','js/app.js','manifest.json','icon-192.png','icon-512.png','img/m/hoopoe.webp','img/m/sky.svg','img/m/hoopoe-yay.webp','img/m/hoopoe-think.webp','img/m/hoopoe-read.webp'];
 // cache:'reload' skips the browser's HTTP cache so a new version never stores an old copy
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==A&&x!==E).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

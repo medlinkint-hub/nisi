@@ -13,16 +13,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Το νησί του Τσαλαπετεινού</title>
 <script>
-var APPV='56';
+var APPV='57';
 window.onerror=function(m,src,line){try{var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';
   d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9;background:#fff3c4;color:#2E2A4F;border:2px solid #2E2A4F;border-radius:12px;padding:8px 10px;font:13px system-ui,sans-serif';
   (document.body||document.documentElement).appendChild(d)}
   d.textContent='Σφάλμα / Error (v'+APPV+'): '+m+' · '+String(src||'').split('/').pop().split('?')[0]+':'+line;}catch(e){}};
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=56">
+<link rel="preload" href="fonts/nisi-greek-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nisi-greek-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=57">
 </head>
 <body>
 <div class="app">
@@ -70,7 +69,7 @@ window.onerror=function(m,src,line){try{var d=document.getElementById('errbox');
       <button class="tile" data-game="family"><div class="ico">👨‍👩‍👧</div><b>Οικογένειες λέξεων</b><span>σπίτι, σπιτάκι</span></button>
       <button class="tile" data-game="read"><div class="ico">👀</div><b>Διαβάζω</b><span>Διάβασε τη λέξη, βρες την εικόνα</span></button>
       <button class="tile" data-game="spell"><div class="ico">✏️</div><b>Γράφω τη λέξη</b><span>Φτιάξε τη λέξη γράμμα γράμμα</span></button>
-      <button class="tile" data-game="first"><div class="ico" style="font-family:Grandstander,Andika,sans-serif;font-weight:800">Αα</div><b>Το πρώτο γράμμα</b><span>Από ποιο γράμμα αρχίζει;</span></button>
+      <button class="tile" data-game="first"><div class="ico" style="font-family:'Nisi',sans-serif;font-weight:800">Αα</div><b>Το πρώτο γράμμα</b><span>Από ποιο γράμμα αρχίζει;</span></button>
       <button class="tile" data-game="listen"><div class="ico">👂</div><b>Ακούω</b><span>Άκου τη λέξη, βρες την εικόνα</span></button>
       <button class="tile" data-game="memory"><div class="ico">🃏</div><b>Ζευγάρια</b><span>Ταίριαξε εικόνες και λέξεις</span></button>
       <button class="tile" data-game="learn"><div class="ico">📖</div><b>Λεξικό με εικόνες</b><span>Κοίτα, πάτησε, άκου</span></button>
@@ -181,7 +180,7 @@ window.onerror=function(m,src,line){try{var d=document.getElementById('errbox');
 </div>
 
 <div class="intro" id="intro" hidden><div class="ib"><div class="iw" id="introM"></div><h2 id="introT"></h2><div class="ii" id="introI"></div></div></div><div id="fx" aria-hidden="true"></div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="sbig" id="sbig" aria-hidden="true"></div>
-<script src="js/voxt.js?v=56"></script>
-<script src="js/app.js?v=56"></script>
+<script src="js/voxt.js?v=57"></script>
+<script src="js/app.js?v=57"></script>
 </body>
 </html>

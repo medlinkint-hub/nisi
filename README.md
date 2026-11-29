@@ -20,6 +20,7 @@ Live: https://medlinkint-hub.github.io/nisi/ (GitHub Pages serves the `main` bra
 | `img/w` | Word pictures (SVG, `*.v2.svg` is the current style; `v1` kept). |
 | `img/e` | 3D emoji pictures (webp). |
 | `img/m` | Mascot poses and the night-sky background. |
+| `fonts/` | Self-hosted fonts: M PLUS Rounded 1c as family `Nisi` (full Greek, crisp bold) and Noto Sans Arabic. No Google Fonts. |
 | `sw.js` | Service worker: offline cache. Page, css and js are network-first; voice and pictures are cached for good. |
 | `tests/` | Automated browser tests (see below). |
 | `tools/` | Version bump, deploy, and the voice-recording tools. |

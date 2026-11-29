@@ -522,14 +522,14 @@ function traceIn(d,prompt,extra,ask0,onDone,next,M){
   let mask,tmask,sc=1;
   const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const drawGuide=()=>{
-    gc.font=`700 ${W*.82}px Andika, sans-serif`;const mw=gc.measureText(d).width;sc=mw>W*.9?W*.9/mw:1;
-    const font=`700 ${W*.82*sc}px Andika, sans-serif`;
+    gc.font=`700 ${W*.82}px Nisi, sans-serif`;const mw=gc.measureText(d).width;sc=mw>W*.9?W*.9/mw:1;
+    const font=`700 ${W*.82*sc}px Nisi, sans-serif`;
     [gc,tc].forEach(c=>{c.clearRect(0,0,W,W);c.font=font;c.textAlign='center';c.textBaseline='middle'});
     gc.fillStyle=css('--guide');gc.fillText(d,W/2,W*.55);
     tc.fillStyle=tc.strokeStyle='#000';tc.lineWidth=W*.09*Math.max(sc,.4);tc.lineJoin='round';tc.fillText(d,W/2,W*.55);tc.strokeText(d,W/2,W*.55);
     mask=gc.getImageData(0,0,W,W).data;tmask=tc.getImageData(0,0,W,W).data;kc.lineWidth=W*.075*Math.max(sc,.4);
   };
-  (document.fonts?document.fonts.load('700 100px Andika',d):Promise.resolve()).then(drawGuide,drawGuide);
+  (document.fonts?document.fonts.load('700 100px Nisi',d):Promise.resolve()).then(drawGuide,drawGuide);
   kc.lineCap=kc.lineJoin='round';kc.lineWidth=W*.075;kc.strokeStyle=css('--ink2');
   let down=false;
   const pt=e=>{const rc=k.getBoundingClientRect();return[(e.clientX-rc.left)*W/rc.width,(e.clientY-rc.top)*W/rc.height]};
