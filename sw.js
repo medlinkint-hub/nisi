@@ -1,4 +1,4 @@
-const V='nisi-v58',A='nisi-voice2',E='nisi-emoji1';
+const V='nisi-v59',A='nisi-voice2',E='nisi-emoji1';
 const CORE=['./','index.html','css/app.css','fonts/nisi-greek-500.woff2','fonts/nisi-greek-700.woff2','fonts/nisi-greek-800.woff2','fonts/nisi-latin-500.woff2','fonts/nisi-latin-700.woff2','fonts/nisi-latin-800.woff2','js/voxt.js','js/app.js','manifest.json','icon-192.png','icon-512.png','img/m/hoopoe.webp','img/m/sky.svg','img/m/hoopoe-yay.webp','img/m/hoopoe-think.webp','img/m/hoopoe-read.webp'];
 // cache:'reload' skips the browser's HTTP cache so a new version never stores an old copy
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
@@ -25,7 +25,7 @@ self.addEventListener('fetch',e=>{
     return;
   }
   // the Fluent emoji pictures never change either: their own lasting cache
-  if(/\/img\/(e2?\/[0-9a-f-]+\.webp|w\/[a-z0-9-]+\.v\d+\.svg)$/.test(new URL(req.url).pathname)){
+  if(/\/img\/(e2?\/[0-9a-f-]+\.webp|w\/[a-z0-9-]+\.v\d+\.svg|w3\/[A-Za-z0-9_-]+\.webp)$/.test(new URL(req.url).pathname)){
     e.respondWith(caches.open(E).then(c=>c.match(req).then(hit=>hit||fetch(req).then(r=>{if(r.ok)c.put(req,r.clone());return r}))));
     return;
   }

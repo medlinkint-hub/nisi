@@ -2513,14 +2513,14 @@ function etext(el){return el?[...el.childNodes].map(n=>n.nodeType===3?n.nodeValu
   function fix(tn){const p=tn.parentNode,s=tn.nodeValue;if(!p||SKIP[p.nodeName]||!s)return;RE.lastIndex=0;if(!RE.test(s))return;RE.lastIndex=0;
     const f=document.createDocumentFragment();let i=0,m;
     while((m=RE.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));const em=m[0].replace(/\uFE0F$/,'')in EMAP&&!(m[0]in EMAP)?m[0].replace(/\uFE0F$/,''):m[0];
-      const im=document.createElement('img');im.className='em';im.alt=m[0];im.draggable=false;im.decoding='async';im.onerror=back;let wp=WPIC[em]||WPIC[m[0]]||WPIC[m[0].replace(/\uFE0F/g,'')];if(wp&&wp.indexOf('|')>0)wp=wp.split('|')[S.lang==='el'?1:0];if(wp)im.classList.add('wp');im.src=wp?'img/w/'+wp+'.v2.svg':'img/e2/'+(EMAP[m[0]]||EMAP[em])+'.webp';f.appendChild(im);i=m.index+m[0].length}
+      const im=document.createElement('img');im.className='em';im.alt=m[0];im.draggable=false;im.decoding='async';im.onerror=back;let wp=WPIC[em]||WPIC[m[0]]||WPIC[m[0].replace(/\uFE0F/g,'')];if(wp&&wp.indexOf('|')>0)wp=wp.split('|')[S.lang==='el'?1:0];if(wp)im.classList.add('wp');im.src=wp?'img/w3/'+wp+'.webp':'img/e2/'+(EMAP[m[0]]||EMAP[em])+'.webp';f.appendChild(im);i=m.index+m[0].length}
     if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));p.replaceChild(f,tn)}
   function walk(n){if(n.nodeType===3){fix(n);return}if(n.nodeType!==1||SKIP[n.nodeName])return;const w=document.createTreeWalker(n,4),a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(fix)}
   walk(document.body);
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(walk)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
   // keep every picture on the phone for offline play (once, in the background)
-  setTimeout(()=>{try{if(!navigator.onLine||localStorage.getItem('nisi-em')==='8')return;const all=[...new Set(Object.values(EMAP))].filter(c=>c!=='w').map(c=>'img/e2/'+c+'.webp').concat([...new Set([].concat(...Object.values(WPIC).map(w=>w.split('|'))))].map(w=>'img/w/'+w+'.v2.svg'));let k=0;
-    const next=()=>{const batch=all.slice(k,k+12);k+=12;if(!batch.length){try{localStorage.setItem('nisi-em','8')}catch(e){}return}
+  setTimeout(()=>{try{if(!navigator.onLine||localStorage.getItem('nisi-em')==='9')return;const all=[...new Set(Object.values(EMAP))].filter(c=>c!=='w').map(c=>'img/e2/'+c+'.webp').concat([...new Set([].concat(...Object.values(WPIC).map(w=>w.split('|'))))].map(w=>'img/w3/'+w+'.webp'));let k=0;
+    const next=()=>{const batch=all.slice(k,k+12);k+=12;if(!batch.length){try{localStorage.setItem('nisi-em','9')}catch(e){}return}
       Promise.all(batch.map(u=>fetch(u).catch(()=>{}))).then(()=>setTimeout(next,150))};next()}catch(e){}},6000);
 })();
 if('serviceWorker' in navigator){

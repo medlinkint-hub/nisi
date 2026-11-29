@@ -17,7 +17,8 @@ Live: https://medlinkint-hub.github.io/nisi/ (GitHub Pages serves the `main` bra
 | `js/app.js` | The app: games (`ROUNDS`), books (`LLESSONS`, `UNITS`), workbooks and tests (`WB`), the road (`pathL`/`pathM`), voice, progress (`S`). |
 | `js/voxt.js` | The recorded-voice table `VOXT[lang][normalised text] = clip hash`. Edited by `tools/voice`, not by hand. |
 | `voice/el`, `voice/en` | The recorded clips (`<hash>.mp3`). |
-| `img/w` | Word pictures (SVG, `*.v2.svg` is the current style; `v1` kept). |
+| `img/w` | Word pictures, source drawings (SVG, `*.v2.svg` is the current style; `v1` kept). |
+| `img/w3` | The same word pictures as sharp 384 px webp, made from the v2 SVGs (iOS draws SVG filters blurry). The app shows these. |
 | `img/e` | 3D emoji pictures (webp). |
 | `img/m` | Mascot poses and the night-sky background. |
 | `fonts/` | Self-hosted fonts: M PLUS Rounded 1c as family `Nisi` (full Greek, crisp bold) and Noto Sans Arabic. No Google Fonts. |
