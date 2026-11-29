@@ -1,4 +1,4 @@
-const V='nisi-v48',A='nisi-voice2',E='nisi-emoji1';
+const V='nisi-v49',A='nisi-voice2',E='nisi-emoji1';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','img/m/hoopoe.webp','img/m/sky.svg','img/m/hoopoe-yay.webp','img/m/hoopoe-think.webp','img/m/hoopoe-read.webp'];
 // cache:'reload' skips the browser's HTTP cache so a new version never stores an old copy
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
