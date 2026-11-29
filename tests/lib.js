@@ -24,15 +24,16 @@ async function play(page,n=12){
   for(let r=0;r<n;r++){
     if(!(await page.locator('#finish').isHidden()))return null;
     const nm=await page.evaluate('G&&(G.cur||G.name)');if(!nm||nm==='map'||nm==='page')return null;
-    try{await page.waitForFunction("document.querySelectorAll('.stage [data-v],.stage [data-n]').length>0&&!busy||(G&&G.solve)||!document.getElementById('finish').hidden",null,{timeout:2500})}catch(e){}
+    try{await page.waitForFunction("document.querySelectorAll('.stage [data-v],.stage [data-n],.stage [data-e],.stage [data-c]').length>0&&!busy||(G&&G.solve)||!document.getElementById('finish').hidden",null,{timeout:2500})}catch(e){}
     const r0=await page.evaluate('G.round');
-    await page.evaluate("G.solve?G.solve():(()=>{for(const x of document.querySelectorAll('.stage [data-v],.stage [data-n]')){if(busy)break;x.click()}})()");
+    await page.evaluate("G.solve?G.solve():(()=>{for(let k=0;k<10&&!busy;k++)for(const x of document.querySelectorAll('.stage [data-v],.stage [data-n],.stage [data-e],.stage [data-c]')){if(busy)break;if(!x.classList.contains('used'))x.click()}})()");
     try{await page.waitForFunction(`G.round>${r0}||!document.getElementById('finish').hidden`,null,{timeout:3000})}catch(e){return nm}
     try{await page.waitForFunction('!busy||!document.getElementById("finish").hidden',null,{timeout:3000})}catch(e){}
   }
   return null;
 }
-// games the robot cannot play by clicking (drawing lines, drag-and-drop mixes): not counted as failures
-const ROBOT_CANNOT=['lines','mix'];
+// games the robot cannot play by clicking: drawing lines, the drag-and-drop mix, the pairs (memory) game and the
+// picture dictionary (learn, it has no questions). They are not counted as failures.
+const ROBOT_CANNOT=['lines','mix','memory','learn'];
 function report(name,problems,extra=''){const ok=!problems.length;console.log(`${ok?'PASS':'FAIL'} ${name}${extra?' · '+extra:''}${ok?'':'\n  - '+problems.slice(0,25).join('\n  - ')}`);process.exitCode=ok?(process.exitCode||0):1}
 module.exports={ROOT,serve,openApp,play,ROBOT_CANNOT,report};
