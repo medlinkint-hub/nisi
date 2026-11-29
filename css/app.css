@@ -41,7 +41,7 @@ img.hoopoe.hp{object-fit:contain;transform-origin:50% 90%}
 .tabbar button{flex:1;background:none;border:0;border-radius:18px;padding:4px 2px;font:inherit;color:#2A2358;display:flex;flex-direction:column;align-items:center}
 .tabbar button span{font-size:24px;line-height:1.1}.tabbar button b{font-size:12px}
 .tabbar button.on{background:#FFD95C}
-body.hasnav main,body.hasnav section,body.hasnav #game{padding-bottom:96px}
+body.hasnav #home,body.hasnav #hub,body.hasnav #game{padding-bottom:96px}
 .pu{border:3px solid #2A2358;border-radius:28px;margin:14px 0;overflow:hidden;background:#fff}
 .pu .puh{display:flex;gap:10px;align-items:center;background:var(--c);padding:10px 14px;border-bottom:3px solid #2A2358}
 .pu .puh b{display:block;font-size:18px}.pu .puh small{display:block;font-size:14px;color:#3C3570}.pu .uic{font-size:34px}
@@ -620,3 +620,14 @@ img.em.wp{width:1.32em;height:1.32em;vertical-align:-.3em}
 .pcd.lock{opacity:.55}.pcd .pok{position:absolute;top:-9px;right:-6px;font-size:18px}
 .pcd:active{transform:scale(.96)}
 .pcd.x .pL{font-size:14px;white-space:normal;text-align:center;line-height:1.2}
+
+/* v53: bigger, bolder card text */
+.pcd{padding:10px 4px 9px}
+.pcd .pL{font-size:34px;font-weight:800;letter-spacing:.5px}.pcd.m .pL{font-size:32px}
+.pcd .pP{font-size:40px;min-height:48px}.pcd .pP img{width:48px;height:48px}
+.pcd .pT{font-size:15px;font-weight:800;line-height:1.2;-webkit-line-clamp:3;color:#2A2358}
+.pcd.x .pL{font-size:17px;font-weight:800}.pcd.unit .pL{font-size:20px}
+.pcd .pB{height:9px}
+.pu2t b{font-size:21px}.pu2t small{font-size:15px;font-weight:700}
+@media (max-width:360px){.pcd .pL{font-size:28px}.pcd .pT{font-size:13.5px}.pgrid{gap:8px;padding:10px}}
+.pcd .pT{font-size:14px;overflow-wrap:anywhere;word-break:break-word;padding:0 3px;max-width:100%;box-sizing:border-box}
