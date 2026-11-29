@@ -631,3 +631,14 @@ img.em.wp{width:1.32em;height:1.32em;vertical-align:-.3em}
 .pu2t b{font-size:21px}.pu2t small{font-size:15px;font-weight:700}
 @media (max-width:360px){.pcd .pL{font-size:28px}.pcd .pT{font-size:13.5px}.pgrid{gap:8px;padding:10px}}
 .pcd .pT{font-size:14px;overflow-wrap:anywhere;word-break:break-word;padding:0 3px;max-width:100%;box-sizing:border-box}
+/* v54: bigger bottom bar */
+.tabbar{padding:7px 6px;border-radius:30px;border-width:4px}
+.tabbar button{padding:6px 2px;border-radius:22px;gap:3px}
+.tabbar button span{font-size:36px;line-height:1;height:42px;display:grid;place-items:center}
+.tabbar button span img.em{width:40px;height:40px}
+.tabbar button b{font-size:16px;font-weight:800;line-height:1.1}
+body.hasnav #home,body.hasnav #hub,body.hasnav #game{padding-bottom:128px}
+@media (max-width:360px){.tabbar button span{font-size:30px;height:36px}.tabbar button span img.em{width:34px;height:34px}.tabbar button b{font-size:13px}}
+.tabbar{left:8px;right:8px;padding:7px 3px}.tabbar button{min-width:0;padding:6px 0}
+@media (max-width:420px){.tabbar button b{font-size:14.5px}}
+@media (max-width:360px){.tabbar button b{font-size:12px}}
