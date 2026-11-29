@@ -15,6 +15,7 @@ Live: https://medlinkint-hub.github.io/nisi/ (GitHub Pages serves the `main` bra
 | `index.html` | The page: screens and their markup. Loads the files below. |
 | `css/app.css` | All styles (palette, tiles, road, games). |
 | `js/app.js` | The app: games (`ROUNDS`), books (`LLESSONS`, `UNITS`), workbooks and tests (`WB`), the road (`pathL`/`pathM`), voice, progress (`S`). |
+| `js/write.js` | Writing and spelling games: `ductus` (write a letter with the right strokes, start point and direction, on the notebook lines; stroke data in `GSTK`), `lines3` (where a letter sits on the lines), `dictx` (dictation with a keyboard, letter-by-letter corrections), `pairs2` (hard pairs ο/ω, ε/αι, ι/η/υ/ει/οι and look-alike letters, weighted by the child's own mix-ups). Loaded after `app.js`. |
 | `js/voxt.js` | The recorded-voice table `VOXT[lang][normalised text] = clip hash`. Edited by `tools/voice`, not by hand. |
 | `voice/el`, `voice/en` | The recorded clips (`<hash>.mp3`). |
 | `img/w` | Word pictures, source drawings (SVG, `*.v2.svg` is the current style; `v1` kept). |

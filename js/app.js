@@ -1952,12 +1952,12 @@ const langLessons=(mk,xmk,rmk)=>LUNITS.map((u,ui)=>{let set=[];LUNITS.slice(0,ui
   return{ic:LUIC[ui],h:tr('Ενότητα','Unit')+' '+(ui+1),p:tr(u.t,u.e),ls}});
 const WB={
  wl:{t:['Τετράδιο Εργασιών Γλώσσας','Reading workbook'],n:['ασκήσεις','exercises'],units:()=>{let n=0;const id=()=>(EN()?'WLE':'WL')+(++n);
-   return langLessons((x,lv)=>({id:id(),b:capL(x)+' '+x,t:x.length>1?[`Γράφω το ${x}`,`Writing ${x}`]:[`Γράφω το ${capL(x)} ${x}`,`Writing ${capL(x)} ${x}`],o:{write:1,mix:[['missw',lv],['dict',lv],['firstl',lv],['join',lv],['letter',lv],['spellw',lv],['dict',lv],['missw',lv]]}}),
+   return langLessons((x,lv)=>({id:id(),b:capL(x)+' '+x,t:x.length>1?[`Γράφω το ${x}`,`Writing ${x}`]:[`Γράφω το ${capL(x)} ${x}`,`Writing ${capL(x)} ${x}`],o:{write:1,mix:[['missw',lv],['dict',lv],['firstl',lv],['join',lv],['letter',lv],['spellw',lv],['dict',lv],['missw',lv],['dictx',lv],['pairs2',lv]]}}),
     ([a,el,en])=>({id:id(),b:'✎',t:[el,en],o:{write:1,mix:[[a,{set:ALL}],['dict',{set:ALL}],['sentb',{set:ALL}]]}}),
-    (u,rv)=>({id:id(),rev:1,b:'★',t:['Επανάληψη','Revision'],o:{write:1,mix:u.L?[['dict',rv],['missw',rv],['firstl',rv],['spellw',rv]]:[['sentb',{set:ALL}],['dict',{set:ALL}],['punct',{set:ALL}],['accent',{set:ALL}]]}}))}},
+    (u,rv)=>({id:id(),rev:1,b:'★',t:['Επανάληψη','Revision'],o:{write:1,mix:u.L?[['dict',rv],['missw',rv],['firstl',rv],['spellw',rv],['dictx',rv],['pairs2',rv]]:[['sentb',{set:ALL}],['dict',{set:ALL}],['punct',{set:ALL}],['accent',{set:ALL}],['dictx',{set:ALL}]]}}))}},
  wh:{t:['Το τετράδιο της πρώτης μου γραφής','My first writing book'],n:['σελίδες','pages'],units:()=>{let n=0;const id=()=>(EN()?'WHE':'WH')+(++n);
-   return langLessons((x,lv)=>({id:id(),b:capL(x)+' '+x,t:x.length>1?[`Γράφω το ${x}`,`Writing ${x}`]:[`Γράφω το ${capL(x)} ${x}`,`Writing ${capL(x)} ${x}`],o:{mix:[['tracel',lv]]}}),
-    ()=>null,(u)=>u.L?null:{id:id(),b:'✎',t:['Γράφω λέξεις και κεφαλαία','Writing words and capitals'],o:{mix:[['tracel',{set:ALL}]]}})}},
+   return langLessons((x,lv)=>({id:id(),b:capL(x)+' '+x,t:x.length>1?[`Γράφω το ${x}`,`Writing ${x}`]:[`Γράφω το ${capL(x)} ${x}`,`Writing ${capL(x)} ${x}`],o:{mix:x.length===1?[['ductus',lv],['lines3',lv],['ductus',lv],['tracel',lv]]:[['tracel',lv]]}}),
+    ()=>null,(u)=>u.L?null:{id:id(),b:'✎',t:['Γράφω λέξεις και κεφαλαία','Writing words and capitals'],o:{mix:[['tracel',{set:ALL}],['ductus',{set:ALL}]]}})}},
  wm:{t:['Τετράδιο Εργασιών Μαθηματικών','Maths workbook'],n:['κεφάλαια','chapters'],units:()=>UNITS.map((u,ui)=>({ic:MUIC[ui],per:u.per,h:EN()?UNITEN[ui][0]:u.t,p:EN()?UNITEN[ui][1]:u.s,
    ls:u.c.map(c=>({pic:chPic(c),id:'W'+c[0],b:c[0],k:CAT[c[1]][1],rev:c[1]==='r',t:[chT(c),chT(c)],num:1,o:{write:1,mix:cmix(c)}}))}))},
  wp:{t:['Φύλλα επανάληψης Μαθηματικών','Maths revision sheets'],n:['φύλλα','sheets'],units:()=>UNITS.map((u,ui)=>{const cs=u.c.filter(c=>c[1]!=='r'),h=Math.ceil(cs.length/2),mx=a=>[].concat(...a.map(cmix));
