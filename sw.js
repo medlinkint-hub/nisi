@@ -1,5 +1,5 @@
-const V='nisi-v51',A='nisi-voice2',E='nisi-emoji1';
-const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','img/m/hoopoe.webp','img/m/sky.svg','img/m/hoopoe-yay.webp','img/m/hoopoe-think.webp','img/m/hoopoe-read.webp'];
+const V='nisi-v52',A='nisi-voice2',E='nisi-emoji1';
+const CORE=['./','index.html','css/app.css','js/voxt.js','js/app.js','manifest.json','icon-192.png','icon-512.png','img/m/hoopoe.webp','img/m/sky.svg','img/m/hoopoe-yay.webp','img/m/hoopoe-think.webp','img/m/hoopoe-read.webp'];
 // cache:'reload' skips the browser's HTTP cache so a new version never stores an old copy
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==A&&x!==E).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
@@ -7,6 +7,11 @@ const put=(req,r)=>{if(r&&(r.ok||r.type==='opaque')){const c=r.clone();caches.op
 self.addEventListener('fetch',e=>{
   const req=e.request;
   if(req.method!=='GET')return;
+  // the app code and styles (css/, js/): network first too, so a new version never mixes with an old file
+  if(/\/(css|js)\/[\w-]+\.(css|js)$/.test(new URL(req.url).pathname)){
+    e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>put(req,r)).catch(()=>caches.match(req,{ignoreSearch:true})));
+    return;
+  }
   // the page itself: network first (revalidated) so updates arrive at once, cached copy when offline
   if(req.mode==='navigate'||/\/([\w-]+\.html)?$/.test(new URL(req.url).pathname)){
     e.respondWith(fetch(req.url,{cache:'no-cache'}).then(r=>put(req,r)).catch(()=>caches.match(req,{ignoreSearch:true}).then(h=>h||caches.match('index.html'))));
