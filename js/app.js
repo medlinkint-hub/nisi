@@ -2215,14 +2215,14 @@ function openParents(ok){NAVK='parents';
    <div class="pcard"><h3>📍 ${tr('Πού είναι το παιδί στο σχολείο;','Where is your child at school?')}</h3><p>${tr('Η ενότητα τονίζεται στο βιβλίο και η σημερινή εξάσκηση ξεκινά από αυτή.','The unit is highlighted in the book and today\'s practice starts from it.')}</p>
      <label class="sch">📗 ${tr('Γλώσσα','Reading')}<select id="schL"><option value="-1">${tr('— δεν ορίστηκε —','— not set —')}</option>${LLESSONS.map(({u},i)=>`<option value="${i}"${S.schoolL===i?' selected':''}>${tr('Ενότητα','Unit')} ${i+1}: ${tr(u.t,u.e)}</option>`).join('')}</select></label>
      <label class="sch">📘 ${tr('Μαθηματικά','Maths')}<select id="schM"><option value="-1">${tr('— δεν ορίστηκε —','— not set —')}</option>${UNITS.map((u,i)=>`<option value="${i}"${S.schoolM===i?' selected':''}>${EN()?UNITEN[i][0]+': '+UNITEN[i][1]:u.t+': '+u.s}</option>`).join('')}</select></label>
-     <label class="sch2"><input type="checkbox" id="openAll"${S.openAll?' checked':''}> ${tr('Όλα τα μαθήματα και τα βήματα ανοιχτά (χωρίς σειρά)','All lessons and steps open (no order)')}</label></div>
+     <label class="sch2"><input type="checkbox" id="openAll"${S.lockOrder===1?' checked':''}> ${tr('Τα μαθήματα και τα βήματα ανοίγουν με τη σειρά (κλείδωμα)','Lessons and steps open in order (locked)')}</label></div>
    <div class="pcard"><h3>${tr('Πρόοδος','Progress')}</h3><ul>
      <li>📗 ${tr('Βιβλίο Γλώσσας','Reading book')}: ${langAll().filter(l=>S.done[l.id]).length}/${langAll().length}</li><li>📘 ${tr('Βιβλίο Μαθηματικών','Maths book')}: ${mathAll().filter(c=>S.done[c[0]]).length}/${mathAll().length}</li>
      <li>📓 ${tr('Τετράδιο Γλώσσας','Reading workbook')}: ${cnt(/^WL/)}</li><li>✍️ ${tr('Τετράδιο γραφής','Writing book')}: ${cnt(/^WH/)}</li><li>📒 ${tr('Τετράδιο Μαθηματικών','Maths workbook')}: ${cnt(/^W\d/)}</li><li>📙 ${tr('Φύλλα εργασίας','Worksheets')}: ${cnt(/^P/)}</li></ul></div>
    <div class="row"><button class="pill" id="kidsBtn">👧👦 ${tr('Παιδιά','Children')}</button><button class="pill main" id="bkBtn">💾 ${tr('Αποθήκευση προόδου','Save progress')}</button><button class="pill" id="resetKid">🗑️ ${tr('Μηδενισμός προόδου','Reset progress')}</button></div>
    <div class="pcard"><h3>🔊 ${tr('Φυσική φωνή','Natural voice')}</h3><p>${tr('Οι λέξεις και οι οδηγίες ακούγονται με ηχογραφημένη ανθρώπινη φωνή. Ό,τι δεν είναι ηχογραφημένο το διαβάζει η φωνή της συσκευής.','Words and instructions are played with a recorded human-sounding voice. Anything not recorded is read by the device voice.')}</p>
      <div class="row"><button class="pill${natOn()?' main':''}" id="natBtn">${natOn()?tr('✅ Ενεργή','✅ On'):tr('⬜ Ανενεργή','⬜ Off')}</button><button class="pill" id="natTest">▶️ ${tr('Δοκιμή','Test')}</button><button class="pill" id="natDl">📥 ${tr('Λήψη για χρήση χωρίς ίντερνετ','Download for offline use')}</button></div><p class="counter" id="natMsg"></p></div>`;
-  $('kidsBtn').onclick=openKids;$('bkBtn').onclick=openBackup;$('schL').onchange=e=>{S.schoolL=+e.target.value;save()};$('openAll').onchange=e=>{S.openAll=e.target.checked?1:0;save()};$('schM').onchange=e=>{S.schoolM=+e.target.value;save()};
+  $('kidsBtn').onclick=openKids;$('bkBtn').onclick=openBackup;$('schL').onchange=e=>{S.schoolL=+e.target.value;save()};$('openAll').onchange=e=>{S.lockOrder=e.target.checked?1:0;save()};$('schM').onchange=e=>{S.schoolM=+e.target.value;save()};
   $('natBtn').onclick=()=>{S.nat=natOn()?0:1;save();openParents(1)};
   $('natTest').onclick=()=>{VMODE='';VWHY='';speak(tr('Μπράβο σου!','Well done!'));setTimeout(()=>{if($('natMsg'))$('natMsg').textContent=VMODE==='rec'?tr('✅ Ακούγεται η ηχογραφημένη φυσική φωνή.','✅ The recorded natural voice is playing.'):VMODE==='tts'?tr('⚠️ Ακούγεται η φωνή της συσκευής. Κωδικός: ','⚠️ The device voice is playing. Code: ')+(VWHY||(natOn()?'plan':'off')):tr('🔇 Δεν ακούστηκε ήχος. Ανεβάστε την ένταση.','🔇 No sound played. Turn the volume up.')},1500)};
   $('natDl').onclick=()=>{const t=L().tts,ks=Object.keys(vset(t));if(!ks.length||!window.fetch)return;let i=0,d=0,f=0;$('natDl').disabled=true;
@@ -2340,9 +2340,10 @@ function pathM(){const W=[].concat(...WB.wm.units().map(x=>x.ls)),wp=WB.wp.units
     out.push({ui,title:EN()?UNITEN[ui][0]:u.t,sub:EN()?UNITEN[ui][1]:u.s,ic:MUIC[ui],nodes})});return out}
 const pathOf=sub=>sub==='l'?pathL():pathM();
 const nDone=n=>n.steps.every(s=>S.done[s.id]);
-const sOpen=(n,i)=>S.openAll||i===0||!!S.done[n.steps[i-1].id];
+const OPENALL=()=>S.lockOrder!==1;
+const sOpen=(n,i)=>OPENALL()||i===0||!!S.done[n.steps[i-1].id];
 function pFlat(P){const a=[];P.forEach(U=>U.nodes.forEach((n,i)=>a.push({U,n,i})));return a}
-function nOpen(sub,P,key){if(S.openAll)return true;const a=pFlat(P),k=a.findIndex(x=>x.n.key===key);if(k<=0)return true;
+function nOpen(sub,P,key){if(OPENALL())return true;const a=pFlat(P),k=a.findIndex(x=>x.n.key===key);if(k<=0)return true;
   const sc=sub==='l'?S.schoolL:S.schoolM;if(sc>=0&&a[k].U.ui<=sc)return true;
   const prev=a[k-1].n;return !!S.done[prev.steps[0].id]||nDone(prev)}
 // the next thing to do: from the unit the child is in at school (or the start), the first lesson with a step left
@@ -2370,7 +2371,7 @@ function openStep(sub,key){NAVK='learn';const P=pathOf(sub),x=pFlat(P).find(y=>y
   const k=n.steps.findIndex(s=>!S.done[s.id]);
   stage().innerHTML=`<div class="phero"><img class="hoopoe hp" src="img/m/hoopoe-read.webp" alt=""><div><b>${n.title}</b><small>${x.U.title} · ${x.U.sub}</small></div></div>
    ${n.steps.map((s,i)=>{const d=S.done[s.id],op=sOpen(n,i);return`<button class="pstep${d?' done':''}${i===k?' now':''}${op?'':' lock'}" data-i="${i}"><span class="pn2">${s.ico}</span><span class="pt"><b>${i+1}. ${s.name}</b><small>${s.desc}</small></span><span class="pst">${d?'⭐':op?'▶':'🔒'}</span></button>`}).join('')}
-   <p class="counter">${S.openAll?tr('Όλα τα βήματα είναι ανοιχτά.','All steps are open.'):tr('Τα βήματα ανοίγουν με τη σειρά.','The steps open in order.')}</p>`;
+   <p class="counter">${OPENALL()?tr('Όλα τα βήματα είναι ανοιχτά.','All steps are open.'):tr('Τα βήματα ανοίγουν με τη σειρά.','The steps open in order.')}</p>`;
   stage().querySelectorAll('.pstep').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.classList.contains('lock')){bad(b);sayNat(tr('Πρώτα τελείωσε το προηγούμενο βήμα.','Finish the step before first.'));return}tone([660,880],.07);setTimeout(()=>stepGo(sub,n,n.steps[i]),200)});
   scrollTo(0,0)}
 // home: one big "carry on" button, the subjects open their road
