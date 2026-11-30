@@ -167,6 +167,9 @@ def build(name):
 
 
 if __name__ == '__main__':
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import batch2
+    PICS.update(batch2.B)
     for n in (sys.argv[1:] or PICS):
         if os.path.exists(os.path.join(ROOT, 'img', 'w', n + '.v1.svg')):
             sys.exit(f'{n}: an older picture already has this name')
